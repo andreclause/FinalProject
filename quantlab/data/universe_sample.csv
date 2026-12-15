@@ -1,0 +1,13 @@
+ticker,description,omega,alpha,beta,annual_vol,annual_drift,seed
+SIM-A,Steady large-cap,2.0317460317460333e-06,0.08,0.9,0.16,0.07,101
+SIM-B,"Growth, a bit jumpy",4.5714285714285745e-06,0.1,0.88,0.24,0.1,102
+SIM-C,Calm and slow,1.1428571428571373e-06,0.06,0.92,0.12,0.05,103
+SIM-D,"Volatile, quick to react",1.0714285714285723e-05,0.12,0.85,0.3,0.08,104
+SIM-E,Little clustering,7.46031746031746e-05,0.03,0.5,0.2,0.06,105
+SIM-F,"Long, persistent storms",1.9206349206349007e-06,0.07,0.92,0.22,0.07,106
+SIM-G,Very volatile,2.4305555555555517e-05,0.15,0.8,0.35,0.09,107
+SIM-H,Defensive,1.5555555555555484e-06,0.07,0.91,0.14,0.04,108
+SIM-I,Near-constant volatility,8.74285714285714e-05,0.02,0.3,0.18,0.06,109
+SIM-J,Moderate,2.8650793650793673e-06,0.09,0.89,0.19,0.07,110
+SIM-K,"Sharp shocks, fast fade",4.292063492063494e-05,0.14,0.7,0.26,0.08,111
+SIM-L,Slow and persistent,1.146825396825398e-06,0.05,0.94,0.17,0.06,112

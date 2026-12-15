@@ -1,0 +1,4 @@
+pair,kind,beta,half_life_days,break_day
+SIM-P1,tight,0.9,8.0,
+SIM-P2,breaks,0.9,8.0,950.0
+SIM-P3,unrelated,,,

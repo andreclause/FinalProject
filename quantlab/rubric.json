@@ -1,0 +1,88 @@
+{
+  "source": "IST 356 syllabus, Final Project section (https://mafudge.github.io/ist356/syllabus.html), as read on 2026-12-14. Written as a self-check; the syllabus is the authority.",
+  "max": 20,
+  "parts": [
+    {
+      "id": "A",
+      "name": "Pipeline",
+      "max": 8,
+      "criteria": [
+        {
+          "id": "A1",
+          "points": 2,
+          "name": "Runs and is reproducible from the README; complete README including the AI statement",
+          "where": "README.md (What it does, Install and run, Data sources, AI use statement); pytest; python code/pipeline.py"
+        },
+        {
+          "id": "A2",
+          "points": 3,
+          "name": "Course techniques, appropriately applied and explained in the reflection",
+          "where": "README.md 'Course techniques' table; explained in Video 2"
+        },
+        {
+          "id": "A3",
+          "points": 2,
+          "name": "Development history and production quality",
+          "where": "history/, code/explore.py, git commits; code/quantlab/ modules, tests/, error handling, secrets in .env"
+        },
+        {
+          "id": "A4",
+          "points": 1,
+          "name": "Visualization or dashboard built from pipeline output",
+          "where": "code/dashboard.py; data/output/"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Video 1: Overview & Demo (3:00 hard limit)",
+      "max": 3,
+      "criteria": [
+        {
+          "id": "B1",
+          "points": 1,
+          "name": "Intent: problem, audience, and data sources stated"
+        },
+        {
+          "id": "B2",
+          "points": 2,
+          "name": "Live demo: end-to-end run, with output and visualization shown and interpreted"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Video 2: Reflection (7:00 hard limit, on camera)",
+      "max": 9,
+      "criteria": [
+        {
+          "id": "C1",
+          "points": 2,
+          "name": "Approach and AI use (including one example where AI output was wrong or incomplete)"
+        },
+        {
+          "id": "C2",
+          "points": 4,
+          "name": "Code walkthrough of at least three meaningful parts and course connections"
+        },
+        {
+          "id": "C3",
+          "points": 2,
+          "name": "Gap analysis: specific weaknesses and a prioritized improvement plan"
+        },
+        {
+          "id": "C4",
+          "points": 0,
+          "name": "On camera, in your own words: required, or Part C receives no credit"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Only content before 3:00 (Video 1) and 7:00 (Video 2) is graded.",
+    "A technique earns A2 credit only if the reflection shows you understand it.",
+    "Do not fake or stage output in Video 1.",
+    "Do not read the reflection from a script; talking points are fine.",
+    "Code you cannot explain counts as code you did not write."
+  ]
+}

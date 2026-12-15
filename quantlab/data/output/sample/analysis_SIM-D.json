@@ -1,0 +1,116 @@
+{
+ "ticker": "SIM-D",
+ "data": {
+  "start": "2021-03-01",
+  "end": "2026-11-30",
+  "n_days": 1501,
+  "source": "sample",
+  "provider": "simulated",
+  "simulated": true,
+  "cached": false,
+  "fetched": null
+ },
+ "settings": {
+  "target_vol": 0.15,
+  "max_leverage": 2.0,
+  "cost_bps": 5.0,
+  "rebalance_band": 0.1,
+  "rolling_window_days": 63,
+  "trading_days": 252,
+  "high_sharpe_warn": 3.0,
+  "min_trades": 10,
+  "min_history_days": 252,
+  "train_fraction": 0.6
+ },
+ "windows": {
+  "train": {
+   "start": "2021-03-02",
+   "end": "2024-08-12",
+   "n_days": 900
+  },
+  "test": {
+   "start": "2024-08-13",
+   "end": "2026-11-30",
+   "n_days": 600
+  }
+ },
+ "risk": {
+  "realized_ann_vol": 0.32421094497152014,
+  "recent_ann_vol": 0.2858728611175141,
+  "forecast_ann_vol_next_day": 0.33472311791502224,
+  "garch": {
+   "alpha": 0.09560997864796246,
+   "beta": 0.8598268314728827,
+   "persistence": 0.9554368101208452,
+   "converged": true
+  }
+ },
+ "results": {
+  "train": {
+   "strategy": {
+    "sharpe": -0.3678678905244844,
+    "ann_vol": 0.14811935874307075,
+    "max_drawdown": 0.344482288503117,
+    "vol_cv": 0.09362513665694996,
+    "total_return": -0.20849362061973253,
+    "n_trades": 44,
+    "n_days": 900
+   },
+   "buy_hold": {
+    "sharpe": -0.49983605821502797,
+    "ann_vol": 0.30783711975172484,
+    "max_drawdown": 0.6519372464076827,
+    "vol_cv": 0.2362745203986327,
+    "total_return": -0.5130450000000004,
+    "n_trades": 0,
+    "n_days": 900
+   },
+   "change": {
+    "sharpe_change": 0.1319681676905436,
+    "drawdown_reduction": 0.3074549579045657,
+    "vol_stability_gain": 0.603744252664276
+   }
+  },
+  "test": {
+   "strategy": {
+    "sharpe": 0.9237423342202921,
+    "ann_vol": 0.15423631170969435,
+    "max_drawdown": 0.14152680558304676,
+    "vol_cv": 0.1626031917311306,
+    "total_return": 0.3646413588066433,
+    "n_trades": 34,
+    "n_days": 600
+   },
+   "buy_hold": {
+    "sharpe": 0.826502821203842,
+    "ann_vol": 0.3469256894077512,
+    "max_drawdown": 0.2806334031897356,
+    "vol_cv": 0.35801170484724637,
+    "total_return": 0.7150989311127318,
+    "n_trades": 0,
+    "n_days": 600
+   },
+   "change": {
+    "sharpe_change": 0.09723951301645006,
+    "drawdown_reduction": 0.13910659760668886,
+    "vol_stability_gain": 0.5458159900092963
+   }
+  }
+ },
+ "guards": {
+  "truncation_passed": true,
+  "truncation_cut_date": "2025-10-07",
+  "truncation_worst_difference": 0.0
+ },
+ "peers": {
+  "n": 12,
+  "percentile": {
+   "sharpe_change": 0.9090909090909091,
+   "drawdown_reduction": 0.8181818181818182,
+   "vol_stability_gain": 0.5454545454545454
+  }
+ },
+ "warnings": [],
+ "headline": "helped",
+ "trials": 1
+}

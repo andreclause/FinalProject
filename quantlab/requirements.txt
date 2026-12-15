@@ -1,0 +1,16 @@
+pytest
+pandas
+numpy
+scipy
+requests
+streamlit>=1.56
+# charts (matplotlib and seaborn are already in the course image)
+matplotlib
+seaborn
+plotly>=6
+# the API
+fastapi
+uvicorn
+httpx
+# The exact ruff GraderThan grades code style with: `ruff check` here matches the grade.
+ruff==0.16.9
