@@ -1,0 +1,22 @@
+{
+ "0": {
+  "cik_str": 1111111,
+  "ticker": "SMPA",
+  "title": "SAMPLE COMPANY A"
+ },
+ "1": {
+  "cik_str": 2222222,
+  "ticker": "SMPB",
+  "title": "Sample Company B, Inc."
+ },
+ "2": {
+  "cik_str": 3333333,
+  "ticker": "SMPC",
+  "title": "SAMPLE COMPANY C"
+ },
+ "3": {
+  "cik_str": 4444444,
+  "ticker": "BRK-B",
+  "title": "SAMPLE HOLDINGS"
+ }
+}

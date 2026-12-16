@@ -1,0 +1,9 @@
+# The course image (mafudge/ist356) already has everything used in class.
+# Add any extra packages your project needs here, one per line, then rebuild
+# the dev container (or run: pip install -r requirements.txt).
+pytest
+requests
+pandas
+python-dotenv
+streamlit
+plotly
