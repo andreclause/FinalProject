@@ -37,22 +37,22 @@
  "risk": {
   "realized_ann_vol": 0.1930330217735323,
   "recent_ann_vol": 0.19302569382066156,
-  "forecast_ann_vol_next_day": 0.20226033548881922,
+  "forecast_ann_vol_next_day": 0.20226031806058486,
   "garch": {
-   "alpha": 0.02131845993899046,
-   "beta": 3.8353630079345976e-14,
-   "persistence": 0.021318459939028814,
+   "alpha": 0.02131845666597203,
+   "beta": 0.0,
+   "persistence": 0.02131845666597203,
    "converged": true
   }
  },
  "results": {
   "train": {
    "strategy": {
-    "sharpe": 0.6558990253437469,
-    "ann_vol": 0.15139160807870286,
-    "max_drawdown": 0.15503992264073185,
-    "vol_cv": 0.08846648290236192,
-    "total_return": 0.368500517220957,
+    "sharpe": 0.655899025343747,
+    "ann_vol": 0.15139162126810854,
+    "max_drawdown": 0.155039935166702,
+    "vol_cv": 0.088466482902362,
+    "total_return": 0.368500549748473,
     "n_trades": 1,
     "n_days": 900
    },
@@ -60,24 +60,24 @@
     "sharpe": 0.6638944655192223,
     "ann_vol": 0.1945247151064256,
     "max_drawdown": 0.19750154393867803,
-    "vol_cv": 0.08846798044656663,
+    "vol_cv": 0.08846798044656665,
     "total_return": 0.48242699999999994,
     "n_trades": 0,
     "n_days": 900
    },
    "change": {
-    "sharpe_change": -0.007995440175475377,
-    "drawdown_reduction": 0.04246162129794617,
-    "vol_stability_gain": 1.6927527871080095e-05
+    "sharpe_change": -0.007995440175475266,
+    "drawdown_reduction": 0.04246160877197602,
+    "vol_stability_gain": 1.692752787030294e-05
    }
   },
   "test": {
    "strategy": {
-    "sharpe": 1.136903496249752,
-    "ann_vol": 0.14857208544401665,
-    "max_drawdown": 0.10525474913091382,
-    "vol_cv": 0.07117384623949369,
-    "total_return": 0.4562199690689499,
+    "sharpe": 1.1369034962497515,
+    "ann_vol": 0.14857209838778238,
+    "max_drawdown": 0.10525475806568896,
+    "vol_cv": 0.07117384623949388,
+    "total_return": 0.4562200134160359,
     "n_trades": 0,
     "n_days": 600
    },
@@ -85,15 +85,15 @@
     "sharpe": 1.136903496249752,
     "ann_vol": 0.1908870833325683,
     "max_drawdown": 0.1342318310425482,
-    "vol_cv": 0.07117384623949374,
+    "vol_cv": 0.07117384623949376,
     "total_return": 0.6052378970431633,
     "n_trades": 0,
     "n_days": 600
    },
    "change": {
-    "sharpe_change": 0.0,
-    "drawdown_reduction": 0.028977081911634395,
-    "vol_stability_gain": 7.771561172376096e-16
+    "sharpe_change": -4.440892098500626e-16,
+    "drawdown_reduction": 0.028977072976859253,
+    "vol_stability_gain": -1.7763568394002505e-15
    }
   }
  },

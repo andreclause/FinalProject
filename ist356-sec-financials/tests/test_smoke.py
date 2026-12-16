@@ -16,6 +16,7 @@ import pipeline
 import sec_client
 
 FIXTURES = Path("tests/fixtures/raw")
+DASHBOARD = Path(__file__).resolve().parent.parent / "code" / "dashboard.py"
 
 
 @pytest.fixture
@@ -64,7 +65,7 @@ def test_dashboard_runs(cache_dir, monkeypatch):
     pipeline.run_pipeline(["SMPA", "SMPB"], cache_dir=cache_dir, output_csv=output, offline=True)
     monkeypatch.setenv("FINANCIALS_CSV", str(output))
 
-    app = testing.AppTest.from_file("code/dashboard.py", default_timeout=60).run()
+    app = testing.AppTest.from_file(str(DASHBOARD), default_timeout=60).run()
     assert not app.exception
     assert len(app.error) == 0
 
@@ -73,6 +74,6 @@ def test_dashboard_explains_missing_data(tmp_path, monkeypatch):
     testing = pytest.importorskip("streamlit.testing.v1")
     monkeypatch.setenv("FINANCIALS_CSV", str(tmp_path / "does_not_exist.csv"))
 
-    app = testing.AppTest.from_file("code/dashboard.py", default_timeout=60).run()
+    app = testing.AppTest.from_file(str(DASHBOARD), default_timeout=60).run()
     assert not app.exception
     assert "pipeline.py" in app.error[0].value

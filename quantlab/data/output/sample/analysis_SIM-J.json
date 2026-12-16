@@ -37,22 +37,22 @@
  "risk": {
   "realized_ann_vol": 0.19122914726329474,
   "recent_ann_vol": 0.29883236886907577,
-  "forecast_ann_vol_next_day": 0.35106835712170564,
+  "forecast_ann_vol_next_day": 0.35106836125687424,
   "garch": {
-   "alpha": 0.06309751824164839,
-   "beta": 0.9299223724975068,
-   "persistence": 0.9930198907391552,
+   "alpha": 0.06309752305261121,
+   "beta": 0.9299223669016254,
+   "persistence": 0.9930198899542366,
    "converged": true
   }
  },
  "results": {
   "train": {
    "strategy": {
-    "sharpe": -0.3029676890946561,
-    "ann_vol": 0.14764308171967017,
-    "max_drawdown": 0.3239082330224273,
-    "vol_cv": 0.09972336045122417,
-    "total_return": -0.18014812263399327,
+    "sharpe": -0.30296768884676384,
+    "ann_vol": 0.14764308140769813,
+    "max_drawdown": 0.32390823255793266,
+    "vol_cv": 0.09972335709557409,
+    "total_return": -0.18014812211489795,
     "n_trades": 66,
     "n_days": 900
    },
@@ -60,24 +60,24 @@
     "sharpe": -0.2646764119151861,
     "ann_vol": 0.1931217234784737,
     "max_drawdown": 0.36161624115909474,
-    "vol_cv": 0.27090602343679443,
+    "vol_cv": 0.2709060234367948,
     "total_return": -0.2204560000000011,
     "n_trades": 0,
     "n_days": 900
    },
    "change": {
-    "sharpe_change": -0.03829127717947001,
-    "drawdown_reduction": 0.037708008136667415,
-    "vol_stability_gain": 0.6318894678453291
+    "sharpe_change": -0.038291276931577745,
+    "drawdown_reduction": 0.03770800860116208,
+    "vol_stability_gain": 0.6318894802320976
    }
   },
   "test": {
    "strategy": {
-    "sharpe": -0.40311113191615877,
-    "ann_vol": 0.15115114967956433,
-    "max_drawdown": 0.36329237484027566,
-    "vol_cv": 0.1268110959495135,
-    "total_return": -0.15821228895040507,
+    "sharpe": -0.40311114292811445,
+    "ann_vol": 0.15115114896990547,
+    "max_drawdown": 0.3632923748601341,
+    "vol_cv": 0.12681109085614847,
+    "total_return": -0.15821229149964133,
     "n_trades": 58,
     "n_days": 600
    },
@@ -91,9 +91,9 @@
     "n_days": 600
    },
    "change": {
-    "sharpe_change": -0.4444399475693598,
-    "drawdown_reduction": -0.030907770355328767,
-    "vol_stability_gain": 0.5066464635274933
+    "sharpe_change": -0.44443995858131546,
+    "drawdown_reduction": -0.030907770375187216,
+    "vol_stability_gain": 0.5066464833430279
    }
   }
  },

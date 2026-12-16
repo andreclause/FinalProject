@@ -5,6 +5,7 @@ installed. Run with:  pytest tests/test_pipeline.py
 """
 
 import os
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -20,7 +21,7 @@ from quantlab.charts import (
 from quantlab.settings import DEFAULT_SETTINGS, HEADLINES, PRESETS, SAMPLE_PAIRS
 from quantlab.universe import heatmap_matrix, summary_by_metric
 
-DASHBOARD = os.path.join("code", "dashboard.py")
+DASHBOARD = Path(__file__).resolve().parent.parent / "code" / "dashboard.py"
 TABS = ("Analysis", "Can you trust this?", "Compared with peers", "Options pricing",
         "Pairs trading", "Fundamentals", "About the data")
 
