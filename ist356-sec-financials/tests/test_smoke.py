@@ -77,3 +77,17 @@ def test_dashboard_explains_missing_data(tmp_path, monkeypatch):
     app = testing.AppTest.from_file(str(DASHBOARD), default_timeout=60).run()
     assert not app.exception
     assert "pipeline.py" in app.error[0].value
+
+
+def test_dashboard_adds_custom_ticker_control(cache_dir, monkeypatch):
+    testing = pytest.importorskip("streamlit.testing.v1")
+    output = cache_dir / "financials.csv"
+    pipeline.run_pipeline(["SMPA", "SMPB"], cache_dir=cache_dir, output_csv=output, offline=True)
+    monkeypatch.setenv("FINANCIALS_CSV", str(output))
+
+    app = testing.AppTest.from_file(str(DASHBOARD), default_timeout=60).run()
+    app.text_input(key="custom_ticker").set_value("SMPA")
+    app.button(key="load_custom_ticker").click().run()
+
+    assert not app.exception
+    assert any("already loaded" in item.value for item in app.info)

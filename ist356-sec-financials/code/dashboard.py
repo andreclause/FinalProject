@@ -4,6 +4,8 @@
     streamlit run code/dashboard.py
 
 Reads only the CSV the pipeline saved; it never calls the SEC itself.
+
+Loads saved CSV data by default and can download a user-entered ticker through SEC EDGAR.
 """
 
 import os
@@ -14,6 +16,8 @@ import plotly.express as px
 import streamlit as st
 
 import config
+import pipeline
+import sec_client
 import transform
 
 # The smoke test points this at a test file; normally it's cache/company_financials.csv
@@ -106,6 +110,44 @@ all_tickers = sorted(df["ticker"].unique())
 
 with st.sidebar:
     st.header("Filters")
+
+    with st.form("load_custom_ticker", clear_on_submit=True):
+        ticker_input = st.text_input(
+            "Add a stock ticker",
+            key="custom_ticker",
+            type="search",
+            placeholder="For example: MSFT or BRK.B",
+        )
+        load_ticker = st.form_submit_button(
+            "Load ticker", icon=":material/add:", key="load_custom_ticker"
+        )
+
+    if load_ticker:
+        ticker = transform.normalize_ticker(ticker_input)
+        if not ticker:
+            st.warning("Enter a stock ticker, such as MSFT.")
+        elif ticker in all_tickers:
+            st.info(f"{ticker} is already loaded.")
+        else:
+            try:
+                with st.spinner(f"Loading {ticker} from SEC EDGAR…"):
+                    new_financials = pipeline.run_pipeline(
+                        [ticker],
+                        cache_dir=config.CACHE_DIR,
+                        output_csv=DATA_FILE,
+                    )
+
+                combined = pd.concat([df, new_financials], ignore_index=True)
+                combined = combined.drop_duplicates(
+                    subset=["ticker", "fiscal_year", "period_end"], keep="last"
+                ).sort_values(["ticker", "fiscal_year"])
+                combined.to_csv(DATA_FILE, index=False)
+                load_financials.clear()
+                st.success(f"Loaded {ticker}.")
+                st.rerun()
+            except (pipeline.PipelineError, sec_client.SecApiError) as exc:
+                st.error(str(exc))
+
     selected = st.multiselect(
         "Companies",
         options=all_tickers,
@@ -181,7 +223,7 @@ if tick_fmt:
     fig.update_yaxes(tickformat=tick_fmt)
 if (plot_df["y"] < 0).any():
     fig.add_hline(y=0, line_width=1, line_color="gray")
-st.plotly_chart(fig)
+st.plotly_chart(fig, alt=f"Trend of {label.lower()} for the selected companies over time")
 if metric == "total_liabilities" and view["liabilities_estimated"].any():
     st.caption("Some companies don't report total liabilities; those years use assets minus equity.")
 
@@ -223,7 +265,7 @@ table = pd.DataFrame({
     "Liabilities / equity": latest["liabilities_to_equity"].map(fmt_ratio),
     "Summary": latest["health_summary"],
 })
-st.dataframe(table, hide_index=True)
+st.dataframe(table, hide_index=True, alt="Latest annual financial metrics for selected companies")
 st.caption(
     "Summary labels are rules of thumb: high margin = net margin of 15% or more; "
     "heavily leveraged = liabilities more than 3x equity."
